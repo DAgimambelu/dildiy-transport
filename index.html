@@ -48,20 +48,52 @@
   </main>
   <footer class="wrap footer"><span class="foot-brand">ድልድይ ትራንስፖርት · DILDIY TRANSPORT</span><span class="foot-links"><a href="#services">አገልግሎቶች</a><a href="#how">እንዴት ይሰራል?</a><a href="#trust">ደህንነት</a></span><span>© <span id="year"></span> Dildiy Transport · All rights reserved</span></footer>
 
-  <dialog id="loginDialog"><form class="modal" method="dialog"><div class="modal-head"><div><h2>ወደ መለያዎ ይግቡ</h2><p class="en">Log in to Dildiy Transport</p></div><button class="close" aria-label="Close">×</button></div><label for="loginPhone">ስልክ ቁጥር</label><input id="loginPhone" type="tel" placeholder="09•• ••• ••••" autocomplete="tel"><button class="btn green" type="button" data-notice>በSMS ይቀጥሉ</button><div class="modal-note">Account login will be available when the platform is connected.</div></form></dialog>
-  <dialog id="registerDialog"><form class="modal" method="dialog"><div class="modal-head"><div><h2>አዲስ መለያ ይፍጠሩ</h2><p class="en">Register for free</p></div><button class="close" aria-label="Close">×</button></div><label for="registerName">ሙሉ ስም</label><input id="registerName" placeholder="ስምዎን ያስገቡ" autocomplete="name"><label for="registerPhone">ስልክ ቁጥር</label><input id="registerPhone" type="tel" placeholder="09•• ••• ••••" autocomplete="tel"><label for="registerRole">የመለያ ዓይነት</label><select id="registerRole"><option>መንገደኛ / ደንበኛ · Customer</option><option>ሹፌር / ባለንብረት · Driver / Owner</option><option>የጭነት ላኪ · Shipper</option></select><button class="btn green" type="button" data-notice>በነጻ ይመዝገቡ</button><div class="modal-note">Registration will be available when the platform is connected.</div></form></dialog>
-  <script>
-    const $=(selector,root=document)=>root.querySelector(selector);
-    const year=$('#year');year.textContent=new Date().getFullYear();
-    const nav=$('#mainNav'),menu=$('#menuToggle');
-    menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
-    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
-    document.querySelectorAll('[data-dialog]').forEach(button=>button.addEventListener('click',()=>{const dialog=document.getElementById(button.dataset.dialog);if(dialog)dialog.showModal()}));
-    document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()}));
-    $('#searchForm').addEventListener('submit',event=>{event.preventDefault();const box=$('#searchResult');const origin=$('#origin').value.trim();const destination=$('#destination').value.trim();const service=$('#serviceSelect').value;const text=[service,origin&&`ከ ${origin}`,destination&&`ወደ ${destination}`].filter(Boolean).join(' · ');box.querySelector('strong').textContent=text?`የፍለጋዎ መስፈርት: ${text}`:'ፍለጋዎ ዝግጁ ነው';box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'nearest'})});
-    document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{$('#serviceSelect').value=link.dataset.service}));
-    document.querySelectorAll('[data-notice]').forEach(button=>button.addEventListener('click',()=>{button.textContent='ይህ ባህሪ ሲገናኝ ይከፈታል';button.disabled=true;button.style.opacity='.8'}));
-  </script>
+  <dialog id="loginDialog">
+    <form class="modal" id="loginForm">
+      <div class="modal-head">
+        <div>
+          <h2>ወደ መለያዎ ይግቡ</h2>
+          <p class="en">Log in to Dildiy Transport</p>
+        </div>
+        <button type="button" class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+      </div>
+      <label for="loginEmail">ኢሜይል (Email)</label>
+      <input id="loginEmail" name="email" type="email" placeholder="example@dildiy.com" autocomplete="email" required>
+      <label for="loginPassword">የይለፍ ቃል (Password)</label>
+      <input id="loginPassword" name="password" type="password" placeholder="••••••" autocomplete="current-password" required>
+      <button class="btn green" type="submit" id="loginSubmitBtn">ይግቡ / Login</button>
+      <p id="loginStatus" class="modal-note" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <dialog id="registerDialog">
+    <form class="modal" id="registerForm">
+      <div class="modal-head">
+        <div>
+          <h2>አዲስ መለያ ይፍጠሩ</h2>
+          <p class="en">Register for free</p>
+        </div>
+        <button type="button" class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+      </div>
+      <label for="registerName">ሙሉ ስም</label>
+      <input id="registerName" name="fullName" placeholder="ስምዎን ያስገቡ" autocomplete="name" required>
+      <label for="registerPhone">ስልክ ቁጥር</label>
+      <input id="registerPhone" name="phone" type="tel" placeholder="09•• ••• ••••" autocomplete="tel" required>
+      <label for="registerEmail">ኢሜይል (Email)</label>
+      <input id="registerEmail" name="email" type="email" placeholder="example@dildiy.com" autocomplete="email" required>
+      <label for="registerPassword">የይለፍ ቃል (Password - ቢያንስ 6 ፊደል)</label>
+      <input id="registerPassword" name="password" type="password" minlength="6" placeholder="••••••" autocomplete="new-password" required>
+      <label for="registerRole">የመለያ ዓይነት</label>
+      <select id="registerRole" name="role">
+        <option value="customer">መንገደኛ / ደንበኛ · Customer</option>
+        <option value="driver">ሹፌር / ባለንብረት · Driver / Owner</option>
+        <option value="shipper">የጭነት ላኪ · Shipper</option>
+      </select>
+      <button class="btn green" type="submit" id="registerSubmitBtn">በነጻ ይመዝገቡ</button>
+      <p id="registerStatus" class="modal-note" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
-  <script src="app.js" defer></script>
