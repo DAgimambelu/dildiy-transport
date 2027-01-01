@@ -1,0 +1,10 @@
+    const $=(selector,root=document)=>root.querySelector(selector);
+    const year=$('#year');year.textContent=new Date().getFullYear();
+    const nav=$('#mainNav'),menu=$('#menuToggle');
+    menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+    document.querySelectorAll('[data-dialog]').forEach(button=>button.addEventListener('click',()=>{const dialog=document.getElementById(button.dataset.dialog);if(dialog)dialog.showModal()}));
+    document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()}));
+    $('#searchForm').addEventListener('submit',event=>{event.preventDefault();const box=$('#searchResult');const origin=$('#origin').value.trim();const destination=$('#destination').value.trim();const service=$('#serviceSelect').value;const text=[service,origin&&`ከ ${origin}`,destination&&`ወደ ${destination}`].filter(Boolean).join(' · ');box.querySelector('strong').textContent=text?`የፍለጋዎ መስፈርት: ${text}`:'ፍለጋዎ ዝግጁ ነው';box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'nearest'})});
+    document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{$('#serviceSelect').value=link.dataset.service}));
+    document.querySelectorAll('[data-notice]').forEach(button=>button.addEventListener('click',()=>{button.textContent='ይህ ባህሪ ሲገናኝ ይከፈታል';button.disabled=true;button.style.opacity='.8'}));

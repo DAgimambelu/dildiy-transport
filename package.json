@@ -1,0 +1,16 @@
+{
+  "name": "dildiy-transport-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dildiy Transport website and API starter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed:listings": "node scripts/seed-initial-listings.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2"
+  }
+}

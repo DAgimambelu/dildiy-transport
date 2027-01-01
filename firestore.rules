@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public listing documents must contain only fields safe for anonymous
+    // readers. Keep owner name, phone, plate, verification files, and payment
+    // state in a separate private collection.
+    match /listings/{listingId} {
+      allow read: if resource.data.keys().hasOnly([
+        'service', 'vehicleType', 'origin', 'destination', 'available',
+        'createdAt', 'seededAt'
+      ]);
+      allow create, update, delete: if false;
+    }
+
+    // Private records are server/Admin SDK only until authenticated,
+    // ownership-checked rules are implemented for the real data model.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
